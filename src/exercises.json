@@ -1,0 +1,159 @@
+[
+  {
+    "prompt": "Determine whether the string is ACCEPTED or REJECTED by this DFA.",
+    "image": "/images/dfa1.png",
+    "hint": "q1 is the only accepting state.",
+    "answer": "Accepted strings end in a 0 after being in q1.",
+    "dfa": {
+      "alphabet": ["0", "1"],
+      "start": "q0",
+      "accept": ["q1"],
+      "transitions": {
+        "q0": { "0": "q1", "1": "q0" },
+        "q1": { "0": "q1", "1": "q0" }
+      }
+    }
+  },
+
+  {
+    "prompt": "Determine if your string reaches accepting state q2.",
+    "image": "/images/dfa2.png",
+    "hint": "Watch the loops on q1 and q2 carefully.",
+    "answer": "Accepted strings stabilize in q2.",
+    "dfa": {
+      "alphabet": ["0", "1"],
+      "start": "q0",
+      "accept": ["q2"],
+      "transitions": {
+        "q0": { "0": "q1", "1": "q0" },
+        "q1": { "0": "q1", "1": "q2" },
+        "q2": { "0": "q2", "1": "q2" }
+      }
+    }
+  },
+
+  {
+    "prompt": "Does this DFA accept your string?",
+    "image": "/images/dfa3.png",
+    "hint": "q2 is the only accepting state.",
+    "answer": "Accepted if you end in q2.",
+    "dfa": {
+      "alphabet": ["0", "1"],
+      "start": "q0",
+      "accept": ["q2"],
+      "transitions": {
+        "q0": { "0": "q1", "1": "q0" },
+        "q1": { "0": "q1", "1": "q2" },
+        "q2": { "0": "q2", "1": "q0" }
+      }
+    }
+  },
+
+  {
+    "prompt": "Determine whether this DFA accepts the string.",
+    "image": "/images/dfa4.png",
+    "hint": "Only q3 is accepting.",
+    "answer": "Accepted strings eventually move into q3.",
+    "dfa": {
+      "alphabet": ["0", "1"],
+      "start": "q0",
+      "accept": ["q3"],
+      "transitions": {
+        "q0": { "0": "q1", "1": "q0" },
+        "q1": { "0": "q1", "1": "q2" },
+        "q2": { "0": "q2", "1": "q3" },
+        "q3": { "0": "q3", "1": "q3" }
+      }
+    }
+  },
+
+  {
+    "prompt": "Check whether this DFA accepts your input.",
+    "image": "/images/dfa5.png",
+    "hint": "q4 is the only accepting state.",
+    "answer": "Accepted if processing ends in q4.",
+    "dfa": {
+      "alphabet": ["0", "1"],
+      "start": "q0",
+      "accept": ["q4"],
+      "transitions": {
+        "q0": { "0": "q1", "1": "q0" },
+        "q1": { "0": "q1", "1": "q2" },
+        "q2": { "0": "q2", "1": "q3" },
+        "q3": { "0": "q3", "1": "q4" },
+        "q4": { "0": "q4", "1": "q4" }
+      }
+    }
+  },
+
+  {
+    "prompt": "Analyze the DFA and see if your string reaches q4.",
+    "image": "/images/dfa6.png",
+    "hint": "Only q4 accepts.",
+    "answer": "Ends in q4 for acceptance.",
+    "dfa": {
+      "alphabet": ["0", "1"],
+      "start": "q0",
+      "accept": ["q4"],
+      "transitions": {
+        "q0": { "0": "q1", "1": "q0" },
+        "q1": { "0": "q1", "1": "q2" },
+        "q2": { "0": "q3", "1": "q2" },
+        "q3": { "0": "q3", "1": "q4" },
+        "q4": { "0": "q4", "1": "q4" }
+      }
+    }
+  },
+
+  {
+    "prompt": "Determine acceptance using this DFA with a dead state.",
+    "image": "/images/dfa7.png",
+    "hint": "Avoid the dead state at all costs!",
+    "answer": "Accepted only if you end in q1.",
+    "dfa": {
+      "alphabet": ["0", "1"],
+      "start": "q0",
+      "accept": ["q1"],
+      "transitions": {
+        "q0": { "0": "q1", "1": "dead" },
+        "q1": { "0": "q1", "1": "q1" },
+        "dead": { "0": "dead", "1": "dead" }
+      }
+    }
+  },
+
+  {
+    "prompt": "Determine whether your string is accepted by this four-state DFA.",
+    "image": "/images/dfa8.png",
+    "hint": "Three accepting states: q1, q2, q3.",
+    "answer": "Rejected only if it ends in q0.",
+    "dfa": {
+      "alphabet": ["0", "1"],
+      "start": "q0",
+      "accept": ["q1", "q2", "q3"],
+      "transitions": {
+        "q0": { "0": "q3", "1": "q1" },
+        "q1": { "0": "q3", "1": "q2" },
+        "q2": { "0": "q3", "1": "q2" },
+        "q3": { "0": "q3", "1": "q3" }
+      }
+    }
+  },
+
+  {
+    "prompt": "Determine whether your input is accepted by this DFA with a dead state.",
+    "image": "/images/dfa9.png",
+    "hint": "q1 loops, dead state traps.",
+    "answer": "Accepted only in q1.",
+    "dfa": {
+      "alphabet": ["0", "1"],
+      "start": "q0",
+      "accept": ["q1"],
+      "transitions": {
+        "q0": { "0": "q1", "1": "dead" },
+        "q1": { "0": "q1", "1": "q1" },
+        "dead": { "0": "dead", "1": "dead" }
+      }
+    }
+  }
+]
